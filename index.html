@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIVORA - Digital Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-delayed {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+        
+        .floating-delayed-2 {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+            to { box-shadow: 0 0 30px rgba(102, 126, 234, 0.8); }
+        }
+        
+        .slide-in {
+            animation: slideIn 1s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .rotate-slow {
+            animation: rotateSlow 20s linear infinite;
+        }
+        
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Gallery Background Styles */
+        .gallery-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #7209b7 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(45deg, 
+                rgba(102, 126, 234, 0.1) 0%, 
+                rgba(118, 75, 162, 0.1) 25%, 
+                rgba(255, 107, 107, 0.1) 50%, 
+                rgba(78, 205, 196, 0.1) 75%, 
+                rgba(102, 126, 234, 0.1) 100%);
+            background-size: 400% 400%;
+            animation: gradientFlow 20s ease infinite;
+        }
+        
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: floatOrb 20s infinite linear;
+            will-change: transform;
+            pointer-events: none;
+        }
+        
+        .orb-1 {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, rgba(102, 126, 234, 0.1) 70%, transparent 100%);
+            top: 10%;
+            left: 10%;
+            animation-duration: 25s;
+        }
+        
+        .orb-2 {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(118, 75, 162, 0.4) 0%, rgba(118, 75, 162, 0.1) 70%, transparent 100%);
+            top: 20%;
+            right: 15%;
+            animation-duration: 30s;
+            animation-direction: reverse;
+        }
+        
+        .orb-3 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.2) 0%, rgba(255, 107, 107, 0.05) 70%, transparent 100%);
+            bottom: 20%;
+            left: 20%;
+            animation-duration: 35s;
+        }
+        
+        .orb-4 {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.3) 0%, rgba(78, 205, 196, 0.1) 70%, transparent 100%);
+            bottom: 30%;
+            right: 25%;
+            animation-duration: 28s;
+            animation-direction: reverse;
+        }
+        
+        .orb-5 {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(255, 195, 113, 0.4) 0%, rgba(255, 195, 113, 0.1) 70%, transparent 100%);
+            top: 50%;
+            left: 50%;
+            animation-duration: 22s;
+        }
+        
+        .orb-6 {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, rgba(196, 113, 237, 0.3) 0%, rgba(196, 113, 237, 0.1) 70%, transparent 100%);
+            top: 70%;
+            right: 40%;
+            animation-duration: 32s;
+            animation-direction: reverse;
+        }
+        
+        @keyframes floatOrb {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% { 
+                transform: translate(30px, -30px) rotate(90deg) scale(1.1);
+            }
+            50% { 
+                transform: translate(-20px, -60px) rotate(180deg) scale(0.9);
+            }
+            75% { 
+                transform: translate(-40px, -20px) rotate(270deg) scale(1.05);
+            }
+        }
+        
+        .glass-header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.5), 0 0 40px rgba(118, 75, 162, 0.3);
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            from { 
+                text-shadow: 0 0 20px rgba(102, 126, 234, 0.5), 0 0 40px rgba(118, 75, 162, 0.3);
+            }
+            to { 
+                text-shadow: 0 0 30px rgba(102, 126, 234, 0.8), 0 0 60px rgba(118, 75, 162, 0.5);
+            }
+        }
+        
+        /* Optimized image grid styling */
+        .image-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            will-change: transform;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            .floating, .floating-delayed, .floating-delayed-2,
+            .floating-orb, .card-hover, .image-card {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+        
+        /* GPU acceleration for smooth animations */
+        .image-item {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-gradient">AIVORA</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-purple-400 transition-colors cursor-pointer">Home</a>
+                    <a href="#about" class="hover:text-purple-400 transition-colors cursor-pointer">About</a>
+                    <a href="#services" class="hover:text-purple-400 transition-colors cursor-pointer">Services</a>
+                    <a href="#contact" class="hover:text-purple-400 transition-colors cursor-pointer">Contact</a>
+                </div>
+                <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <!-- Mobile Menu -->
+                <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 right-0 bg-gray-900 bg-opacity-95 backdrop-blur-md border-t border-gray-700">
+                    <div class="flex flex-col space-y-4 p-6">
+                        <a href="#home" class="hover:text-purple-400 transition-colors cursor-pointer" onclick="closeMobileMenu()">Home</a>
+                        <a href="#about" class="hover:text-purple-400 transition-colors cursor-pointer" onclick="closeMobileMenu()">About</a>
+                        <a href="#services" class="hover:text-purple-400 transition-colors cursor-pointer" onclick="closeMobileMenu()">Services</a>
+                        <a href="#contact" class="hover:text-purple-400 transition-colors cursor-pointer" onclick="closeMobileMenu()">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Ultra Modern Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900"></div>
+        
+        <!-- Animated Mesh Gradient -->
+        <div class="absolute inset-0 opacity-70">
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-600/20 via-pink-600/20 to-blue-600/20 animate-pulse"></div>
+            <div class="absolute inset-0 bg-gradient-to-l from-cyan-600/10 via-violet-600/10 to-fuchsia-600/10 animate-pulse" style="animation-delay: 1s;"></div>
+        </div>
+        
+        <!-- Geometric Floating Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <!-- Modern Geometric Shapes -->
+            <div class="floating absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-3xl backdrop-blur-sm border border-white/10 rotate-12"></div>
+            <div class="floating-delayed absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl backdrop-blur-sm border border-white/10 -rotate-12"></div>
+            <div class="floating-delayed-2 absolute bottom-40 left-1/4 w-20 h-20 bg-gradient-to-br from-pink-500/20 to-rose-500/20 rounded-xl backdrop-blur-sm border border-white/10 rotate-45"></div>
+            <div class="floating absolute bottom-20 right-10 w-28 h-28 bg-gradient-to-br from-violet-500/20 to-purple-500/20 rounded-2xl backdrop-blur-sm border border-white/10 -rotate-6"></div>
+            
+            <!-- Additional Modern Elements -->
+            <div class="floating-delayed absolute top-1/3 left-1/3 w-16 h-16 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-full backdrop-blur-sm border border-white/10"></div>
+            <div class="floating-delayed-2 absolute bottom-1/3 right-1/3 w-12 h-12 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-lg backdrop-blur-sm border border-white/10 rotate-12"></div>
+        </div>
+        
+        <!-- Grid Pattern Overlay -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0); background-size: 50px 50px;"></div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="text-center z-10 slide-in max-w-6xl mx-auto px-6">
+            <!-- Modern Typography -->
+            <div class="mb-8">
+                <h1 class="text-7xl md:text-9xl font-black mb-4 leading-none">
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-pink-200 drop-shadow-2xl">
+                        AIVORA
+                    </span>
+                </h1>
+                <div class="text-2xl md:text-4xl font-light text-gray-300 mb-2 tracking-wider">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+                        By - Anik 
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Modern Description -->
+            <p class="text-lg md:text-xl mb-12 text-gray-300 max-w-3xl mx-auto leading-relaxed font-light">
+                Every image here is chosen with love to give you that “ahh” feeling—whether it’s smooth patterns, calming landscapes, or visually satisfying designs. Stay a while, explore, and let the good vibes flow.
+                <span class="text-purple-300">Discover. Feel. Experience.</span>
+            </p>
+            
+            <!-- Modern CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
+                <button onclick="openGallery()" class="group relative px-12 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-semibold text-lg text-white overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25">
+                    <span class="relative z-10 flex items-center gap-3">
+                        <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        Explore Gallery
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-pink-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </button>
+                
+                <button onclick="openLearnMore()" class="group px-12 py-4 border-2 border-white/20 rounded-full font-semibold text-lg text-white backdrop-blur-sm hover:border-purple-400 hover:bg-white/5 transition-all duration-300 hover:scale-105">
+                    <span class="flex items-center gap-3">
+                        <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Learn More
+                    </span>
+                </button>
+            </div>
+            
+            <!-- Modern Stats -->
+            <div class="grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-2">5000+</div>
+                    <div class="text-sm text-gray-400 font-light">Curated Images</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-2">50K+</div>
+                    <div class="text-sm text-gray-400 font-light">Happy Visitors</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400 mb-2">24/7</div>
+                    <div class="text-sm text-gray-400 font-light">Available</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modern Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <div class="flex flex-col items-center gap-2 text-white/60">
+                <span class="text-xs font-light tracking-wider">SCROLL</span>
+                <div class="w-px h-12 bg-gradient-to-b from-white/60 to-transparent"></div>
+                <div class="w-6 h-10 border border-white/30 rounded-full flex justify-center">
+                    <div class="w-1 h-3 bg-white/60 rounded-full mt-2 animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ambient Light Effects -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-3xl animate-pulse" style="animation-delay: 4s;"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6 text-gradient">About Aivora</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Welcome to Aivora, a little corner of the internet designed to make you feel good. We bring together a collection of images—soothing, creative, aesthetic, and uplifting—that spark positivity and calm. Whether it’s nature, art, minimalism, or just moments of pure visual satisfaction, our gallery is here to brighten your day and give your mind a peaceful pause.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-700 p-8 rounded-2xl glass">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold mb-4">Innovation</h3>
+                    <p class="text-gray-300">🌟 Bringing fresh ideas to life through visuals that inspire new ways of thinking.</p>
+                </div>
+                
+                <div class="card-hover bg-gray-700 p-8 rounded-2xl glass">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-2xl font-bold mb-4">Excellence</h3>
+                    <p class="text-gray-300">Uncompromising quality in every pixel and interaction</p>
+                </div>
+                
+                <div class="card-hover bg-gray-700 p-8 rounded-2xl glass">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-2xl font-bold mb-4">Precision</h3>
+                    <p class="text-gray-300">⚡ Fast, smooth, and optimized so you enjoy a seamless, satisfying experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6 text-gradient">Our Services</h2>
+                <p class="text-xl text-gray-300">We will done in future !</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover bg-gradient-to-br from-purple-600 to-blue-600 p-6 rounded-xl">
+                    <div class="text-3xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold mb-2">UI/UX Design</h3>
+                    <p class="text-sm text-gray-200">Beautiful, intuitive interfaces</p>
+                </div>
+                
+                <div class="card-hover bg-gradient-to-br from-pink-600 to-purple-600 p-6 rounded-xl">
+                    <div class="text-3xl mb-4">💻</div>
+                    <h3 class="text-xl font-bold mb-2">Web Development</h3>
+                    <p class="text-sm text-gray-200">Modern, responsive websites</p>
+                </div>
+                
+                <div class="card-hover bg-gradient-to-br from-blue-600 to-cyan-600 p-6 rounded-xl">
+                    <div class="text-3xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold mb-2">Mobile Apps</h3>
+                    <p class="text-sm text-gray-200">Native and cross-platform solutions</p>
+                </div>
+                
+                <div class="card-hover bg-gradient-to-br from-green-600 to-blue-600 p-6 rounded-xl">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold mb-2">Performance</h3>
+                    <p class="text-sm text-gray-200">Lightning-fast optimization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Stats Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="stat-counter" data-target="500">
+                    <div class="text-4xl font-bold text-purple-400 mb-2">0+</div>
+                    <div class="text-gray-300">Projects Completed</div>
+                </div>
+                <div class="stat-counter" data-target="150">
+                    <div class="text-4xl font-bold text-blue-400 mb-2">0+</div>
+                    <div class="text-gray-300">Happy Clients</div>
+                </div>
+                <div class="stat-counter" data-target="50">
+                    <div class="text-4xl font-bold text-pink-400 mb-2">0+</div>
+                    <div class="text-gray-300">Team Members</div>
+                </div>
+                <div class="stat-counter" data-target="99">
+                    <div class="text-4xl font-bold text-green-400 mb-2">0%</div>
+                    <div class="text-gray-300">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    
+
+    <!-- Image Gallery Modal -->
+    <div id="galleryModal" class="fixed inset-0 z-50 hidden" style="z-index: 9999;">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 gallery-bg">
+            <!-- Floating orbs -->
+            <div class="floating-orb orb-1"></div>
+            <div class="floating-orb orb-2"></div>
+            <div class="floating-orb orb-3"></div>
+            <div class="floating-orb orb-4"></div>
+            <div class="floating-orb orb-5"></div>
+            <div class="floating-orb orb-6"></div>
+            
+            <!-- Animated gradient overlay -->
+            <div class="absolute inset-0 animated-gradient"></div>
+            
+            <!-- Glass overlay -->
+            <div class="absolute inset-0 bg-black bg-opacity-20 backdrop-blur-sm"></div>
+        </div>
+        
+        <div class="relative h-full flex flex-col z-10">
+            <!-- Gallery Header -->
+            <div class="flex justify-between items-center p-6 glass-header">
+                <h2 class="text-3xl font-bold text-gradient glow-text">AIVORA Gallery</h2>
+                <button onclick="closeGallery()" class="text-white hover:text-red-400 text-3xl hover:scale-110 transition-all duration-300 bg-white bg-opacity-10 rounded-full w-12 h-12 flex items-center justify-center backdrop-blur-md">×</button>
+            </div>
+            
+            <!-- Upload Section -->
+            <div class="p-6 glass-section">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Developer Login Section -->
+                    <div id="developerLogin" class="text-center mb-6">
+                        <div class="flex flex-col md:flex-row gap-4 items-center justify-center mb-4">
+                            <input type="password" id="developerPassword" placeholder="🔐 Developer Access Code" class="px-4 py-3 bg-white bg-opacity-10 text-white rounded-full border border-white border-opacity-20 focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-50 transition-all backdrop-blur-md placeholder-gray-300">
+                            <button onclick="authenticateDeveloper()" class="bg-gradient-to-r from-green-600 to-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:from-green-700 hover:to-blue-700 transition-all transform hover:scale-105">
+                                🔒 Developer Login
+                            </button>
+                        </div>
+                        <div class="text-gray-400 text-sm">
+                            Developer access required to upload images
+                        </div>
+                    </div>
+                    
+                    <!-- Upload Controls (Hidden by default) -->
+                    <div id="uploadControls" class="hidden">
+                        <div class="flex flex-col md:flex-row gap-4 items-center justify-center mb-6">
+                            <input type="file" id="imageUpload" accept="image/*" multiple class="hidden">
+                            <input type="file" id="bulkImageUpload" accept="image/*" multiple webkitdirectory directory class="hidden">
+                            
+                            <button onclick="document.getElementById('imageUpload').click()" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-full font-semibold hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105">
+                                📸 Upload Images
+                            </button>
+                            
+                            <button onclick="document.getElementById('bulkImageUpload').click()" class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-6 py-3 rounded-full font-semibold hover:from-blue-700 hover:to-cyan-700 transition-all transform hover:scale-105">
+                                📁 Bulk Upload Folder
+                            </button>
+                            
+                            <button onclick="clearAllImages()" class="bg-gradient-to-r from-orange-600 to-red-600 text-white px-4 py-3 rounded-full font-semibold hover:from-orange-700 hover:to-red-700 transition-all transform hover:scale-105">
+                                🗑️ Clear All
+                            </button>
+                            
+                            <button onclick="logoutDeveloper()" class="bg-gradient-to-r from-red-600 to-pink-600 text-white px-4 py-3 rounded-full font-semibold hover:from-red-700 hover:to-pink-700 transition-all transform hover:scale-105">
+                                🚪 Logout
+                            </button>
+                        </div>
+                        
+                        <!-- Upload Progress -->
+                        <div id="uploadProgress" class="hidden mb-6">
+                            <div class="bg-white bg-opacity-10 rounded-full p-4 backdrop-blur-md border border-white border-opacity-20">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-white font-semibold">Uploading Images...</span>
+                                    <span id="progressText" class="text-gray-300">0 / 0</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-3 mb-2">
+                                    <div id="progressBar" class="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                                <div class="flex justify-between text-sm text-gray-400">
+                                    <span id="uploadSpeed">0 MB/s</span>
+                                    <span id="timeRemaining">Calculating...</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-gray-300 text-sm text-center">
+                            <p class="mb-1">Developer Mode: Upload individual images or entire folders</p>
+                            <p class="text-xs text-gray-400">Supports: JPG, PNG, GIF, WebP • Max: 50MB per file • Unlimited quantity</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Search Bar -->
+                    <div class="max-w-md mx-auto">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                placeholder="🔍 Search images by name..." 
+                                class="w-full px-4 py-3 pl-12 bg-white bg-opacity-10 text-white rounded-full border border-white border-opacity-20 focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-50 transition-all backdrop-blur-md placeholder-gray-300"
+                                oninput="searchImages()"
+                            >
+                            <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                🔍
+                            </div>
+                            <button 
+                                id="clearSearch" 
+                                onclick="clearSearch()" 
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors hidden"
+                            >
+                                ×
+                            </button>
+                        </div>
+                        <div id="searchResults" class="text-center text-gray-400 text-sm mt-2 hidden">
+                            Found <span id="resultCount">0</span> image(s)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <div id="imageGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+                    <!-- Sample images will be added here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyState" class="text-center py-20">
+                    <div class="text-6xl mb-4">📷</div>
+                    <h3 class="text-2xl font-bold text-gray-300 mb-2">No Images Yet</h3>
+                    <p class="text-gray-400">Upload your first image to get started!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learn More Modal -->
+    <div id="learnMoreModal" class="fixed inset-0 bg-black bg-opacity-90 hidden flex items-center justify-center" style="z-index: 10000;">
+        <div class="relative max-w-4xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 rounded-2xl border border-purple-500/20 backdrop-blur-xl">
+            <!-- Close Button -->
+            <button onclick="closeLearnMore()" class="absolute top-4 right-4 text-white hover:text-red-400 text-3xl z-10 bg-white bg-opacity-10 rounded-full w-12 h-12 flex items-center justify-center backdrop-blur-md transition-all hover:scale-110">×</button>
+            
+            <!-- Modal Content -->
+            <div class="p-8 md:p-12">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 mb-4">
+                        Welcome to Aivora
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+                </div>
+                
+                <!-- Content -->
+                <div class="prose prose-lg prose-invert max-w-none">
+                    <div class="text-gray-300 leading-relaxed space-y-6 text-lg">
+                        <p class="text-xl text-gray-200 font-light">
+                            Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 font-semibold">Aivora</span> — where innovation meets creativity.
+                        </p>
+                        
+                        <p>
+                            Our website is designed with a sleek, modern interface that combines simplicity with elegance, making your browsing experience smooth and engaging. Every detail of the design is crafted to highlight the beauty of art, with a layout that feels both futuristic and user-friendly.
+                        </p>
+                        
+                        <p>
+                            At Aivora, we have created a space that goes beyond ordinary galleries — here, you will find every type of image, from breathtaking landscapes and portraits to abstract art, futuristic concepts, and AI-powered creativity. Whether you are an art enthusiast, a casual visitor, or someone seeking inspiration, our collection is curated to spark imagination and deliver a premium visual experience.
+                        </p>
+                        
+                        <p>
+                            Aivora is not just a showcase of images; it is a journey into the world of design, innovation, and performance — a platform where technology and artistry come together to create something truly unique.
+                        </p>
+                    </div>
+                    
+                    <!-- Features Grid -->
+                    <div class="grid md:grid-cols-2 gap-6 mt-12">
+                        <div class="bg-white bg-opacity-5 p-6 rounded-xl border border-white border-opacity-10 backdrop-blur-sm">
+                            <div class="text-2xl mb-3">🎨</div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Curated Collection</h3>
+                            <p class="text-gray-400">Over 5000+ carefully selected images spanning every artistic genre and style.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-5 p-6 rounded-xl border border-white border-opacity-10 backdrop-blur-sm">
+                            <div class="text-2xl mb-3">🚀</div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Modern Interface</h3>
+                            <p class="text-gray-400">Sleek, intuitive design that makes browsing and discovering art effortless.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-5 p-6 rounded-xl border border-white border-opacity-10 backdrop-blur-sm">
+                            <div class="text-2xl mb-3">🤖</div>
+                            <h3 class="text-xl font-semibold text-white mb-2">AI-Powered</h3>
+                            <p class="text-gray-400">Cutting-edge AI technology enhances your visual discovery experience.</p>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-5 p-6 rounded-xl border border-white border-opacity-10 backdrop-blur-sm">
+                            <div class="text-2xl mb-3">✨</div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Premium Experience</h3>
+                            <p class="text-gray-400">Every interaction is designed to inspire and deliver exceptional quality.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA -->
+                    <div class="text-center mt-12">
+                        <button onclick="closeLearnMore(); openGallery();" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105">
+                            Explore Our Gallery
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="imagePreview" class="fixed inset-0 bg-black bg-opacity-95 hidden flex items-center justify-center" style="z-index: 10000;">
+        <div class="relative max-w-4xl max-h-full p-4">
+            <button onclick="closePreview()" class="absolute top-2 right-2 text-white hover:text-red-400 text-3xl z-10 bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center">×</button>
+            <img id="previewImage" src="" alt="Preview" class="max-w-full max-h-full object-contain rounded-lg">
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2">
+                <button id="downloadBtn" class="bg-white text-gray-900 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-all">
+                    ⬇️ Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-gradient mb-4">AIVORA</div>
+                    <p class="text-gray-400">Crafting digital experiences that inspire and engage</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Web Design</li>
+                        <li>Development</li>
+                        <li>Mobile Apps</li>
+                        <li>Consulting</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>About</li>
+                        <li>Team</li>
+                        <li>Careers</li>
+                        <li>Blog</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="mailto:aivorabymy@gmail.com" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-purple-700 transition-colors" title="Email us">
+                            <span class="text-sm">📧</span>
+                        </a>
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-blue-700 transition-colors">
+                            <span class="text-sm">🐦</span>
+                        </div>
+                        <a href="https://instagram.com/avora_bymy" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-pink-700 transition-colors" title="Follow us on Instagram">
+                            <span class="text-sm">📷</span>
+                        </a>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-400">
+                        <p>📧 aivorabymy@gmail.com</p>
+                        <p>📷 @avora_bymy</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Aivora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animated counter for stats
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                const suffix = element.textContent.includes('%') ? '%' : '+';
+                element.textContent = Math.floor(current) + suffix;
+            }, 20);
+        }
+
+        // Intersection Observer for counter animation
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.dataset.target);
+                    const numberElement = counter.querySelector('.text-4xl');
+                    animateCounter(numberElement, target);
+                    observer.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-counter').forEach(counter => {
+            observer.observe(counter);
+        });
+
+        // Add interactive hover effects to buttons (fixed)
+        document.querySelectorAll('button').forEach(button => {
+            // Skip buttons that already have transform styles
+            if (!button.classList.contains('transform')) {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.2s ease';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            }
+        });
+
+        // Optimized parallax effect with throttling
+        let ticking = false;
+        let lastScrollY = 0;
+        
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            
+            // Only update if scroll changed significantly
+            if (Math.abs(scrolled - lastScrollY) > 5) {
+                const parallax = document.querySelector('#home');
+                if (parallax && scrolled < window.innerHeight * 1.5) { // Only apply when visible
+                    const speed = scrolled * 0.1; // Further reduced for smoothness
+                    parallax.style.transform = `translate3d(0, ${speed}px, 0)`; // Use translate3d for GPU acceleration
+                }
+                lastScrollY = scrolled;
+            }
+            ticking = false;
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // Add click functionality to all buttons (fixed ripple effect)
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Only add ripple to buttons without specific onclick handlers
+                if (!this.hasAttribute('onclick')) {
+                    // Create ripple effect
+                    const ripple = document.createElement('div');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.style.width = size + 'px';
+                    ripple.style.height = size + 'px';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        if (ripple.parentNode) {
+                            ripple.remove();
+                        }
+                    }, 600);
+                }
+            });
+        });
+
+        // Add ripple animation CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Gallery functionality
+        let uploadedImages = [];
+        let filteredImages = [];
+        let currentSearchTerm = '';
+        let isDeveloper = false;
+        const DEVELOPER_PASSWORD = 'suntusontai'; // Change this to your desired password
+
+        function openGallery() {
+            document.getElementById('galleryModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            filteredImages = [...uploadedImages];
+            updateGalleryDisplay();
+        }
+
+        function closeGallery() {
+            document.getElementById('galleryModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openPreview(imageSrc, fileName) {
+            const preview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImage');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            previewImg.src = imageSrc;
+            preview.classList.remove('hidden');
+            
+            downloadBtn.onclick = () => downloadImage(imageSrc, fileName);
+        }
+
+        function closePreview() {
+            document.getElementById('imagePreview').classList.add('hidden');
+        }
+
+        function downloadImage(imageSrc, fileName) {
+            const link = document.createElement('a');
+            link.href = imageSrc;
+            link.download = fileName || 'image.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function authenticateDeveloper() {
+            const password = document.getElementById('developerPassword').value;
+            
+            if (password === DEVELOPER_PASSWORD) {
+                isDeveloper = true;
+                document.getElementById('developerLogin').classList.add('hidden');
+                document.getElementById('uploadControls').classList.remove('hidden');
+                document.getElementById('developerPassword').value = '';
+                
+                // Show remove buttons for existing images
+                updateRemoveButtonsVisibility();
+                
+                // Show success message
+                showNotification('✅ Developer access granted!', 'success');
+            } else {
+                showNotification('❌ Invalid access code', 'error');
+                document.getElementById('developerPassword').value = '';
+            }
+        }
+
+        function logoutDeveloper() {
+            isDeveloper = false;
+            document.getElementById('developerLogin').classList.remove('hidden');
+            document.getElementById('uploadControls').classList.add('hidden');
+            
+            // Hide remove buttons
+            updateRemoveButtonsVisibility();
+            
+            showNotification('🚪 Logged out successfully', 'info');
+        }
+
+        function updateRemoveButtonsVisibility() {
+            // Show/hide remove buttons based on developer status
+            uploadedImages.forEach((img, index) => {
+                const removeBtn = document.getElementById(`removeBtn-${index}`);
+                if (removeBtn) {
+                    removeBtn.style.display = isDeveloper ? 'block' : 'none';
+                }
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 px-6 py-3 rounded-full text-white font-semibold transform translate-x-full transition-transform duration-300 ${
+                type === 'success' ? 'bg-green-600' : 
+                type === 'error' ? 'bg-red-600' : 
+                'bg-blue-600'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(full)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Virtual scrolling and performance optimization
+        let visibleImages = [];
+        let imageElements = new Map();
+        const IMAGES_PER_BATCH = 12; // Load images in batches
+        let currentBatch = 0;
+        let isLoading = false;
+
+        function createImageElement(img, originalIndex) {
+            const div = document.createElement('div');
+            div.className = 'relative group cursor-pointer image-item';
+            div.style.opacity = '0';
+            div.style.transform = 'translateY(20px)';
+            div.innerHTML = `
+                <div class="aspect-square image-card rounded-xl overflow-hidden shadow-lg">
+                    <img src="${img.src}" alt="${img.name}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" onclick="openPreview('${img.src}', '${img.name}')" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'w-full h-full bg-gray-700 flex items-center justify-center\\'>❌ Error loading image</div>'">
+                </div>
+                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 rounded-lg flex items-center justify-center">
+                    <div class="opacity-0 group-hover:opacity-100 transition-all duration-200 transform scale-90 group-hover:scale-100">
+                        <button onclick="openPreview('${img.src}', '${img.name}')" class="bg-white text-gray-900 px-3 py-2 rounded-full font-semibold mr-2 hover:bg-gray-100 transition-all duration-200 text-sm">
+                            👁️ View
+                        </button>
+                        <button onclick="downloadImage('${img.src}', '${img.name}')" class="bg-purple-600 text-white px-3 py-2 rounded-full font-semibold hover:bg-purple-700 transition-all duration-200 text-sm">
+                            ⬇️ Download
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-all duration-200" id="removeBtn-${originalIndex}" style="display: ${isDeveloper ? 'block' : 'none'};">
+                    <button onclick="removeImage(${originalIndex})" class="bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-700 transition-all duration-200">
+                        ×
+                    </button>
+                </div>
+                <div class="mt-2 text-center">
+                    <p class="text-white text-sm truncate">${img.name}</p>
+                </div>
+            `;
+            
+            // Animate in
+            requestAnimationFrame(() => {
+                div.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                div.style.opacity = '1';
+                div.style.transform = 'translateY(0)';
+            });
+            
+            return div;
+        }
+
+        function updateGalleryDisplay() {
+            const imageGrid = document.getElementById('imageGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchResults = document.getElementById('searchResults');
+            const resultCount = document.getElementById('resultCount');
+            
+            // Clear current batch
+            currentBatch = 0;
+            isLoading = false;
+            
+            if (uploadedImages.length === 0) {
+                emptyState.style.display = 'block';
+                imageGrid.innerHTML = '';
+                searchResults.classList.add('hidden');
+                return;
+            }
+            
+            if (filteredImages.length === 0 && currentSearchTerm) {
+                emptyState.style.display = 'none';
+                imageGrid.innerHTML = `
+                    <div class="col-span-full text-center py-20">
+                        <div class="text-6xl mb-4">🔍</div>
+                        <h3 class="text-2xl font-bold text-gray-300 mb-2">No Results Found</h3>
+                        <p class="text-gray-400">No images match "${currentSearchTerm}"</p>
+                        <button onclick="clearSearch()" class="mt-4 bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition-all">
+                            Clear Search
+                        </button>
+                    </div>
+                `;
+                searchResults.classList.remove('hidden');
+                resultCount.textContent = '0';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            if (currentSearchTerm) {
+                searchResults.classList.remove('hidden');
+                resultCount.textContent = filteredImages.length;
+            } else {
+                searchResults.classList.add('hidden');
+            }
+            
+            // Clear grid with fade out
+            const existingItems = imageGrid.querySelectorAll('.image-item');
+            existingItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(-20px)';
+            });
+            
+            setTimeout(() => {
+                imageGrid.innerHTML = '';
+                loadImageBatch();
+            }, 150);
+        }
+
+        function loadImageBatch() {
+            if (isLoading) return;
+            isLoading = true;
+            
+            const imageGrid = document.getElementById('imageGrid');
+            const startIndex = currentBatch * IMAGES_PER_BATCH;
+            const endIndex = Math.min(startIndex + IMAGES_PER_BATCH, filteredImages.length);
+            
+            const fragment = document.createDocumentFragment();
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                const img = filteredImages[i];
+                const originalIndex = uploadedImages.findIndex(original => original.src === img.src);
+                const element = createImageElement(img, originalIndex);
+                fragment.appendChild(element);
+            }
+            
+            imageGrid.appendChild(fragment);
+            currentBatch++;
+            isLoading = false;
+            
+            // Add load more button if there are more images
+            if (endIndex < filteredImages.length) {
+                const loadMoreBtn = document.createElement('div');
+                loadMoreBtn.className = 'col-span-full text-center py-8';
+                loadMoreBtn.innerHTML = `
+                    <button onclick="loadImageBatch()" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3 rounded-full font-semibold hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105">
+                        Load More Images (${filteredImages.length - endIndex} remaining)
+                    </button>
+                `;
+                imageGrid.appendChild(loadMoreBtn);
+            }
+        }
+
+        function removeImage(index) {
+            // Add confirmation for better UX
+            if (confirm('Are you sure you want to delete this image?')) {
+                uploadedImages.splice(index, 1);
+                // Update filtered images after removal
+                if (currentSearchTerm) {
+                    searchImages();
+                } else {
+                    filteredImages = [...uploadedImages];
+                }
+                updateGalleryDisplay();
+                showNotification('🗑️ Image deleted successfully', 'info');
+            }
+        }
+
+        // Performance monitoring and optimization
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Memory cleanup for removed images
+        function cleanupImageMemory() {
+            // Clean up object URLs to prevent memory leaks
+            const images = document.querySelectorAll('img[src^="blob:"]');
+            images.forEach(img => {
+                if (!document.body.contains(img)) {
+                    URL.revokeObjectURL(img.src);
+                }
+            });
+        }
+
+        // Run cleanup periodically
+        setInterval(cleanupImageMemory, 30000); // Every 30 seconds
+
+        // Optimized search with debouncing
+        const debouncedSearch = debounce(() => {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const clearButton = document.getElementById('clearSearch');
+            
+            currentSearchTerm = searchTerm;
+            
+            if (searchTerm === '') {
+                filteredImages = [...uploadedImages];
+                clearButton.classList.add('hidden');
+            } else {
+                // More comprehensive search
+                filteredImages = uploadedImages.filter(img => {
+                    const name = img.name.toLowerCase();
+                    const nameWithoutExt = name.substring(0, name.lastIndexOf('.')) || name;
+                    return name.includes(searchTerm) || 
+                           nameWithoutExt.includes(searchTerm) ||
+                           searchTerm.split(' ').every(term => name.includes(term));
+                });
+                clearButton.classList.remove('hidden');
+            }
+            
+            updateGalleryDisplay();
+        }, 300);
+
+        function searchImages() {
+            debouncedSearch();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            currentSearchTerm = '';
+            filteredImages = [...uploadedImages];
+            document.getElementById('clearSearch').classList.add('hidden');
+            updateGalleryDisplay();
+        }
+
+        // Optimized file upload with compression and batch processing
+        async function compressImage(file, maxWidth = 1200, quality = 0.8) {
+            return new Promise((resolve) => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                
+                img.onload = function() {
+                    // Calculate new dimensions
+                    let { width, height } = img;
+                    if (width > maxWidth) {
+                        height = (height * maxWidth) / width;
+                        width = maxWidth;
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    
+                    // Draw and compress
+                    ctx.drawImage(img, 0, 0, width, height);
+                    canvas.toBlob(resolve, 'image/jpeg', quality);
+                };
+                
+                img.src = URL.createObjectURL(file);
+            });
+        }
+
+        // Enhanced upload progress tracking
+        let uploadStartTime = 0;
+        let uploadedBytes = 0;
+        let totalBytes = 0;
+
+        function showUploadProgress(current, total) {
+            const progressContainer = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const uploadSpeed = document.getElementById('uploadSpeed');
+            const timeRemaining = document.getElementById('timeRemaining');
+            
+            progressContainer.classList.remove('hidden');
+            
+            const percentage = (current / total) * 100;
+            progressBar.style.width = `${percentage}%`;
+            progressText.textContent = `${current} / ${total}`;
+            
+            // Calculate upload speed and time remaining
+            const elapsed = (Date.now() - uploadStartTime) / 1000;
+            if (elapsed > 0) {
+                const speed = uploadedBytes / elapsed / (1024 * 1024); // MB/s
+                const remaining = (totalBytes - uploadedBytes) / (uploadedBytes / elapsed);
+                
+                uploadSpeed.textContent = `${speed.toFixed(1)} MB/s`;
+                
+                if (remaining > 60) {
+                    timeRemaining.textContent = `${Math.ceil(remaining / 60)}m remaining`;
+                } else {
+                    timeRemaining.textContent = `${Math.ceil(remaining)}s remaining`;
+                }
+            }
+            
+            if (current === total) {
+                setTimeout(() => {
+                    progressContainer.classList.add('hidden');
+                }, 2000);
+            }
+        }
+
+        function hideUploadProgress() {
+            document.getElementById('uploadProgress').classList.add('hidden');
+        }
+
+        // Universal file processing function
+        async function processFiles(files, isBulkUpload = false) {
+            const validFiles = files.filter(file => file.type.startsWith('image/'));
+            
+            if (validFiles.length === 0) {
+                showNotification('❌ No valid image files found', 'error');
+                return;
+            }
+            
+            // Initialize progress tracking
+            uploadStartTime = Date.now();
+            uploadedBytes = 0;
+            totalBytes = validFiles.reduce((sum, file) => sum + file.size, 0);
+            
+            showNotification(`📤 Processing ${validFiles.length} image(s)...`, 'info');
+            showUploadProgress(0, validFiles.length);
+            
+            let processedCount = 0;
+            let successCount = 0;
+            let errorCount = 0;
+            const batchSize = isBulkUpload ? 5 : 3; // Larger batches for bulk upload
+            
+            for (let i = 0; i < validFiles.length; i += batchSize) {
+                const batch = validFiles.slice(i, i + batchSize);
+                
+                await Promise.all(batch.map(async (file) => {
+                    try {
+                        // Check file size (increased limit for bulk upload)
+                        const maxSize = isBulkUpload ? 50 * 1024 * 1024 : 15 * 1024 * 1024;
+                        if (file.size > maxSize) {
+                            errorCount++;
+                            showNotification(`⚠️ "${file.name}" is too large (max ${maxSize / (1024 * 1024)}MB)`, 'error');
+                            return;
+                        }
+                        
+                        // Check for duplicates
+                        const isDuplicate = uploadedImages.some(img => img.name === file.name);
+                        if (isDuplicate && !isBulkUpload) {
+                            errorCount++;
+                            showNotification(`⚠️ "${file.name}" already exists`, 'error');
+                            return;
+                        }
+                        
+                        // Compress if needed (more aggressive compression for bulk upload)
+                        let processedFile = file;
+                        const compressionThreshold = isBulkUpload ? 1 * 1024 * 1024 : 2 * 1024 * 1024;
+                        if (file.size > compressionThreshold) {
+                            const quality = isBulkUpload ? 0.7 : 0.8;
+                            processedFile = await compressImage(file, 1200, quality);
+                        }
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            // For bulk upload, replace duplicates
+                            if (isDuplicate && isBulkUpload) {
+                                const existingIndex = uploadedImages.findIndex(img => img.name === file.name);
+                                uploadedImages[existingIndex] = {
+                                    src: e.target.result,
+                                    name: file.name,
+                                    size: processedFile.size,
+                                    originalSize: file.size,
+                                    uploadDate: new Date().toISOString(),
+                                    folder: file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : null
+                                };
+                            } else {
+                                uploadedImages.push({
+                                    src: e.target.result,
+                                    name: file.name,
+                                    size: processedFile.size,
+                                    originalSize: file.size,
+                                    uploadDate: new Date().toISOString(),
+                                    folder: file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : null
+                                });
+                            }
+                            
+                            processedCount++;
+                            successCount++;
+                            uploadedBytes += file.size;
+                            
+                            // Update progress
+                            showUploadProgress(processedCount, validFiles.length);
+                            
+                            // Update display after all files are processed
+                            if (processedCount + errorCount === validFiles.length) {
+                                // Update filtered images based on current search
+                                if (currentSearchTerm) {
+                                    searchImages();
+                                } else {
+                                    filteredImages = [...uploadedImages];
+                                }
+                                updateGalleryDisplay();
+                                
+                                // Show final notification
+                                if (errorCount > 0) {
+                                    showNotification(`✅ Uploaded ${successCount} images (${errorCount} failed)`, 'success');
+                                } else {
+                                    showNotification(`✅ Successfully uploaded ${successCount} image(s)!`, 'success');
+                                }
+                            }
+                        };
+                        
+                        reader.onerror = function() {
+                            errorCount++;
+                            processedCount++;
+                            showNotification(`❌ Error reading "${file.name}"`, 'error');
+                            showUploadProgress(processedCount, validFiles.length);
+                        };
+                        
+                        reader.readAsDataURL(processedFile);
+                        
+                    } catch (error) {
+                        console.error('Error processing image:', error);
+                        errorCount++;
+                        processedCount++;
+                        showNotification(`❌ Error processing "${file.name}"`, 'error');
+                        showUploadProgress(processedCount, validFiles.length);
+                    }
+                }));
+                
+                // Smaller delay for bulk upload to speed up processing
+                const delay = isBulkUpload ? 50 : 100;
+                if (i + batchSize < validFiles.length) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        // Handle regular file upload
+        document.getElementById('imageUpload').addEventListener('change', async function(e) {
+            const files = Array.from(e.target.files);
+            await processFiles(files, false);
+            e.target.value = '';
+        });
+
+        // Handle bulk folder upload
+        document.getElementById('bulkImageUpload').addEventListener('change', async function(e) {
+            const files = Array.from(e.target.files);
+            await processFiles(files, true);
+            e.target.value = '';
+        });
+
+        // Clear all images function
+        function clearAllImages() {
+            if (uploadedImages.length === 0) {
+                showNotification('ℹ️ No images to clear', 'info');
+                return;
+            }
+            
+            const count = uploadedImages.length;
+            if (confirm(`Are you sure you want to delete all ${count} images? This action cannot be undone.`)) {
+                // Clean up memory
+                uploadedImages.forEach(img => {
+                    if (img.src.startsWith('blob:')) {
+                        URL.revokeObjectURL(img.src);
+                    }
+                });
+                
+                uploadedImages = [];
+                filteredImages = [];
+                currentSearchTerm = '';
+                document.getElementById('searchInput').value = '';
+                document.getElementById('clearSearch').classList.add('hidden');
+                
+                updateGalleryDisplay();
+                showNotification(`🗑️ Cleared ${count} images successfully`, 'info');
+            }
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuButton = e.target.closest('button[onclick="toggleMobileMenu()"]');
+            
+            if (!mobileMenu.contains(e.target) && !menuButton) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Learn More modal functions
+        function openLearnMore() {
+            document.getElementById('learnMoreModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLearnMore() {
+            document.getElementById('learnMoreModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modals with Escape key and handle Enter for login
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeGallery();
+                closePreview();
+                closeLearnMore();
+                closeMobileMenu();
+            }
+            
+            // Handle Enter key for developer login
+            if (e.key === 'Enter' && document.activeElement === document.getElementById('developerPassword')) {
+                authenticateDeveloper();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'973bb6d0a1dd8f9e',t:'MTc1NTk2MzY4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
